@@ -1,0 +1,81 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+    --ink-black: #000814;
+    --prussian-blue: #001d3d;
+    --oxford-navy: #003566;
+    --school-bus-yellow: #ffc300;
+    --gold: #ffd60a;
+}
+
+body {
+    background-color: var(--ink-black);
+    color: #e5e7eb;
+}
+
+.btn-primary {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    background-color: var(--oxford-navy);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #004680;
+}
+
+.btn-secondary {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    background-color: transparent;
+    border: 1px solid var(--oxford-navy);
+    color: var(--school-bus-yellow);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(0, 53, 102, 0.3);
+}
+
+.btn-danger {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    background-color: #dc2626;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.input-field {
+    @apply w-full px-4 py-3 rounded-lg transition-all duration-200;
+    background-color: var(--prussian-blue);
+    border: 1px solid var(--oxford-navy);
+    color: #e5e7eb;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--school-bus-yellow);
+}
+
+.input-field::placeholder {
+    color: #6b7280;
+}
+
+.card {
+    @apply rounded-xl p-6;
+    background-color: var(--prussian-blue);
+    border: 1px solid rgba(0, 53, 102, 0.5);
+}
+
+.status-connected {
+    color: #22c55e;
+}
+
+.status-disconnected {
+    color: #ef4444;
+}
+
+.status-expired {
+    color: var(--school-bus-yellow);
+}

@@ -1,0 +1,634 @@
+openapi: 3.0.3
+info:
+  title: 'ML Integration API Documentation'
+  description: ''
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost:8000'
+tags:
+  -
+    name: Endpoints
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'Two token types: <b>thirdParty</b> (fixed token from admin) or <b>session</b> (Sanctum from login)'
+security:
+  -
+    default: []
+paths:
+  /api/auth/login:
+    post:
+      summary: ''
+      operationId: postApiAuthLogin
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: gbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: architecto
+                device_name:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - email
+                - password
+                - device_name
+  /api/vehicles:
+    get:
+      summary: ''
+      operationId: getApiVehicles
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    post:
+      summary: ''
+      operationId: postApiVehicles
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the companies table.'
+                  example: null
+                  nullable: true
+                external_id:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                  nullable: true
+                title:
+                  type: string
+                  description: 'Must be at least 2 characters. Must not be greater than 90 characters.'
+                  example: 'n'
+                description:
+                  type: string
+                  description: 'Must not be greater than 6000 characters.'
+                  example: 'Animi quos velit et fugiat.'
+                  nullable: true
+                price:
+                  type: integer
+                  description: 'Must be at least 0.'
+                  example: 42
+                currency:
+                  type: string
+                  description: 'Must be 3 characters.'
+                  example: ljn
+                  nullable: true
+                type:
+                  type: string
+                  description: ''
+                  example: u
+                  enum:
+                    - s
+                    - u
+                  nullable: true
+                zipcode:
+                  type: string
+                  description: 'Must be 8 characters.'
+                  example: ikhwaykc
+                phone:
+                  type: string
+                  description: 'Must be 10 digits.'
+                  example: '8225697751'
+                phone_hidden:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+                images:
+                  type: array
+                  description: 'Must be a valid URL.'
+                  example:
+                    - 'http://crooks.biz/et-fugiat-sunt-nihil-accusantium'
+                  items:
+                    type: string
+                video_url:
+                  type: string
+                  description: 'Must be a valid URL.'
+                  example: 'http://tillman.com/'
+                  nullable: true
+                attributes:
+                  type: array
+                  description: ''
+                  example: null
+                  items:
+                    type: object
+                    nullable: true
+                    properties:
+                      key:
+                        type: string
+                        description: 'This field is required when <code>attributes</code> is present.'
+                        example: architecto
+                      value:
+                        type: string
+                        description: 'This field is required when <code>attributes</code> is present.'
+                        example: architecto
+              required:
+                - title
+                - price
+                - zipcode
+                - phone
+  '/api/vehicles/{vehicle_id}':
+    get:
+      summary: ''
+      operationId: getApiVehiclesVehicle_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    put:
+      summary: ''
+      operationId: putApiVehiclesVehicle_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the companies table.'
+                  example: null
+                  nullable: true
+                external_id:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                  nullable: true
+                title:
+                  type: string
+                  description: 'Must be at least 2 characters. Must not be greater than 90 characters.'
+                  example: 'n'
+                description:
+                  type: string
+                  description: 'Must not be greater than 6000 characters.'
+                  example: 'Animi quos velit et fugiat.'
+                  nullable: true
+                price:
+                  type: integer
+                  description: 'Must be at least 0.'
+                  example: 42
+                currency:
+                  type: string
+                  description: 'Must be 3 characters.'
+                  example: ljn
+                  nullable: true
+                type:
+                  type: string
+                  description: ''
+                  example: u
+                  enum:
+                    - s
+                    - u
+                  nullable: true
+                zipcode:
+                  type: string
+                  description: 'Must be 8 characters.'
+                  example: ikhwaykc
+                phone:
+                  type: string
+                  description: 'Must be 10 digits.'
+                  example: '8225697751'
+                phone_hidden:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+                images:
+                  type: array
+                  description: 'Must be a valid URL.'
+                  example:
+                    - 'http://crooks.biz/et-fugiat-sunt-nihil-accusantium'
+                  items:
+                    type: string
+                video_url:
+                  type: string
+                  description: 'Must be a valid URL.'
+                  example: 'http://tillman.com/'
+                  nullable: true
+                attributes:
+                  type: array
+                  description: ''
+                  example: null
+                  items:
+                    type: object
+                    nullable: true
+                    properties:
+                      key:
+                        type: string
+                        description: 'This field is required when <code>attributes</code> is present.'
+                        example: architecto
+                      value:
+                        type: string
+                        description: 'This field is required when <code>attributes</code> is present.'
+                        example: architecto
+              required:
+                - title
+                - price
+                - zipcode
+                - phone
+    delete:
+      summary: ''
+      operationId: deleteApiVehiclesVehicle_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: vehicle_id
+        description: 'The ID of the vehicle.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/vehicles/{vehicle_id}/publish':
+    post:
+      summary: ''
+      operationId: postApiVehiclesVehicle_idPublish
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: vehicle_id
+        description: 'The ID of the vehicle.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/auth/logout:
+    post:
+      summary: ''
+      operationId: postApiAuthLogout
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/integrations:
+    get:
+      summary: ''
+      operationId: getApiIntegrations
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/integrations/auth-url:
+    post:
+      summary: ''
+      operationId: postApiIntegrationsAuthUrl
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                provider:
+                  type: string
+                  description: ''
+                  example: olx
+                  enum:
+                    - ml
+                    - olx
+              required:
+                - provider
+  '/api/integrations/{integration}/auth-url':
+    get:
+      summary: ''
+      operationId: getApiIntegrationsIntegrationAuthUrl
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                provider:
+                  type: string
+                  description: ''
+                  example: olx
+                  enum:
+                    - ml
+                    - olx
+              required:
+                - provider
+    parameters:
+      -
+        in: path
+        name: integration
+        description: 'The integration.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/integrations/{integration_id}':
+    patch:
+      summary: ''
+      operationId: patchApiIntegrationsIntegration_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                is_active:
+                  type: boolean
+                  description: ''
+                  example: true
+    delete:
+      summary: ''
+      operationId: deleteApiIntegrationsIntegration_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: integration_id
+        description: 'The ID of the integration.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/companies/me:
+    get:
+      summary: ''
+      operationId: getApiCompaniesMe
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    patch:
+      summary: ''
+      operationId: patchApiCompaniesMe
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                is_active:
+                  type: boolean
+                  description: ''
+                  example: true
+  '/api/companies/{company}/publications':
+    get:
+      summary: ''
+      operationId: getApiCompaniesCompanyPublications
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: company
+        description: 'The company.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/admin/companies:
+    get:
+      summary: ''
+      operationId: getApiAdminCompanies
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    post:
+      summary: ''
+      operationId: postApiAdminCompanies
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                password:
+                  type: string
+                  description: 'Must be at least 8 characters.'
+                  example: '-0pBNvYgxw'
+              required:
+                - name
+                - email
+                - password
+  '/api/admin/companies/{company}':
+    get:
+      summary: ''
+      operationId: getApiAdminCompaniesCompany
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    patch:
+      summary: ''
+      operationId: patchApiAdminCompaniesCompany
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                is_active:
+                  type: boolean
+                  description: ''
+                  example: true
+    delete:
+      summary: ''
+      operationId: deleteApiAdminCompaniesCompany
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: company
+        description: 'The company.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/admin/companies/{company}/reset-token':
+    post:
+      summary: ''
+      operationId: postApiAdminCompaniesCompanyResetToken
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: company
+        description: 'The company.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/admin/companies/{company}/block':
+    patch:
+      summary: ''
+      operationId: patchApiAdminCompaniesCompanyBlock
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: company
+        description: 'The company.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/admin/companies/{company}/unblock':
+    patch:
+      summary: ''
+      operationId: patchApiAdminCompaniesCompanyUnblock
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: company
+        description: 'The company.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/integrations/ml/callback:
+    get:
+      summary: ''
+      operationId: getApiIntegrationsMlCallback
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/integrations/olx/callback:
+    get:
+      summary: ''
+      operationId: getApiIntegrationsOlxCallback
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints

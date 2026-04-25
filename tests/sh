@@ -1,0 +1,6 @@
+#!/bin/bash
+START=$(date +%s)
+php ./vendor/bin/phpunit tests/Unit/DirectTest.php --testdox > /tmp/result.log 2>&1
+END=$(date +%s)
+echo "Duration: $((END - START)) seconds" >> /tmp/result.log
+echo "Exit code: $?" >> /tmp/result.log
