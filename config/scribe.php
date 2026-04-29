@@ -6,9 +6,9 @@ use Knuckles\Scribe\Extracting\Strategies;
 
 return [
   "title" => config("app.name") . " API Documentation",
-  "description" => "",
+  "description" => "API for vehicle integration with Mercado Livre and OLX",
   "intro_text" => <<<'INTRO'
-      API documentation for ML Integration.
+      API for ML Integration - Vehicle management and marketplace publishing.
   INTRO
   ,
   "base_url" => config("app.url"),
@@ -29,34 +29,30 @@ return [
     ],
   ],
 
-  "type" => "external_laravel",
+  "type" => "external_static",
   "theme" => "scalar",
-  "external" => [
-    "html_attributes" => [
-      "theme" => "scalar",
-    ],
+
+  "scalar" => [
+    "layout" => "classic",
+    "theme" => "deepSpace",
+    "showSidebar" => true,
+    "operationTitleSource" => "summary",
+    "hideModels" => false,
+    "defaultOpenFirstTag" => true,
+    "defaultOpenAllTags" => false,
+    "expandAllModelSections" => false,
+    "expandAllResponses" => false,
+    "orderRequiredPropertiesFirst" => true,
   ],
 
   "static" => [
     "output_path" => "public/docs",
   ],
 
-  "laravel" => [
-    "add_routes" => true,
-    "docs_url" => "/api/docs",
-    "assets_directory" => null,
-    "middleware" => [],
-  ],
-
-  "external" => [
-    "html_attributes" => [],
-  ],
-
   "try_it_out" => [
     "enabled" => true,
     "base_url" => null,
     "use_csrf" => false,
-    "csrf_url" => "/sanctum/csrf-cookie",
   ],
 
   "auth" => [
@@ -67,7 +63,7 @@ return [
     "use_value" => env("SCRIBE_AUTH_KEY"),
     "placeholder" => "{YOUR_AUTH_KEY}",
     "extra_info" =>
-      "Two token types: <b>thirdParty</b> (fixed token from admin) or <b>session</b> (Sanctum from login)",
+      "Use the <b>thirdParty token</b> provided by the admin",
   ],
 
   "example_languages" => ["bash", "javascript"],
@@ -91,7 +87,7 @@ return [
   "groups" => [
     "default" => "Endpoints",
 
-    "order" => ["Auth", "Vehicles", "Companies", "Integrations", "Admin"],
+    "order" => ["Vehicles", "Companies", "Integrations", "Admin"],
   ],
 
   "logo" => false,

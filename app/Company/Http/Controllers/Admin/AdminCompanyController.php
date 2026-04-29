@@ -9,10 +9,12 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Knuckles\Attributes\Group;
+use Knuckles\Attributes\Response;
 
 #[Group('Admin')]
 class AdminCompanyController extends Controller
 {
+    #[Response(['application/json'], 200, '{"data": [...], "current_page": 1, "per_page": 20, "total": 100}')]
     public function index(Request $request): JsonResponse
     {
         $query = Company::query()
@@ -32,6 +34,7 @@ class AdminCompanyController extends Controller
         return response()->json($companies);
     }
 
+    #[Response(['application/json'], 201, '{"data": {"id": 1, "name": "...", "third_party_token": "..."}, "message": "Company created successfully"}')]
     public function store(CompanyStoreRequest $request): JsonResponse
     {
         $company = Company::create([

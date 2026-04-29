@@ -4,4 +4,4 @@ To authenticate requests, include an **`Authorization`** header with the value *
 
 All authenticated endpoints are marked with a `requires authentication` badge in the documentation below.
 
-Two token types: <b>thirdParty</b> (fixed token from admin) or <b>session</b> (Sanctum from login)
+Use the <b>thirdParty token</b> provided by the admin

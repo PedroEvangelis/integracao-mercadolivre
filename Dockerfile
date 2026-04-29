@@ -29,6 +29,9 @@ RUN mkdir -p /var/www/bootstrap/cache /var/www/storage/logs \
     /var/www/storage/framework/views /var/www/storage/app/public && \
     chmod -R 755 /var/www/bootstrap/cache /var/www/storage
 
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
 EXPOSE 9000
 
-CMD ["php-fpm"]
+CMD ["entrypoint.sh"]

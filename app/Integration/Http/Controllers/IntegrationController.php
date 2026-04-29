@@ -9,6 +9,7 @@ use App\Integration\Services\OAuthService;
 use App\Integration\Http\Requests\IntegrationAuthUrlRequest;
 use App\Integration\Http\Requests\IntegrationUpdateRequest;
 use Knuckles\Attributes\Group;
+use Knuckles\Attributes\Response;
 
 #[Group('Integrations')]
 class IntegrationController extends Controller
@@ -17,6 +18,7 @@ class IntegrationController extends Controller
         private OAuthService $oauthService
     ) {}
 
+    #[Response(['application/json'], 200, '{"data": [...], "current_page": 1, "per_page": 20, "total": 100}')]
     public function index(Request $request)
     {
         $integrations = $request->user()->integrations()->paginate(20);
@@ -24,6 +26,7 @@ class IntegrationController extends Controller
         return response()->json($integrations);
     }
 
+    #[Response(['application/json'], 200, '{"url": "https://auth.mercadolibre.com/...", "integration_id": 1}')]
     public function authUrl(IntegrationAuthUrlRequest $request)
     {
         $integration = Integration::firstOrCreate(

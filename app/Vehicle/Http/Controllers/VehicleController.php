@@ -9,6 +9,7 @@ use App\Http\Requests\VehicleStoreRequest;
 use App\Http\Requests\VehicleUpdateRequest;
 use App\Vehicle\Services\VehicleService;
 use Knuckles\Attributes\Group;
+use Knuckles\Attributes\Response;
 
 #[Group('Vehicles')]
 class VehicleController extends Controller
@@ -17,6 +18,7 @@ class VehicleController extends Controller
         private VehicleService $vehicleService
     ) {}
 
+    #[Response(['application/json'], 200, '{"data": [...], "current_page": 1, "per_page": 20, "total": 100}')]
     public function index(Request $request)
     {
         $query = $request->user()->vehicles()
@@ -31,6 +33,7 @@ class VehicleController extends Controller
         return response()->json($vehicles);
     }
 
+    #[Response(['application/json'], 201, '{"data": {...}, "message": "Vehicle created and publish initiated"}')]
     public function store(VehicleStoreRequest $request)
     {
         $company = $request->user();
@@ -75,6 +78,7 @@ class VehicleController extends Controller
         return response()->json(null, 204);
     }
 
+    #[Response(['application/json'], 200, '{"data": {...}, "message": "Vehicle publish processed", "data": {...}}')]
     public function publish(Request $request, Vehicle $vehicle)
     {
         $this->authorizeVehicle($request, $vehicle);

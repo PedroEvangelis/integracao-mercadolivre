@@ -6,10 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Company\Http\Requests\CompanyUpdateRequest;
 use Knuckles\Attributes\Group;
+use Knuckles\Attributes\Response;
 
 #[Group('Companies')]
 class CompanyController extends Controller
 {
+    #[Response(['application/json'], 200, '{"data": {...}}')]
     public function me(Request $request)
     {
         return response()->json([
