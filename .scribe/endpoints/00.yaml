@@ -132,14 +132,14 @@ endpoints:
         name: vehicle_id
         description: 'The ID of the vehicle.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      vehicle_id: 1
+      vehicle_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -273,7 +273,7 @@ endpoints:
         name: phone
         description: 'Contact phone (digits only). Must be 10 digits.'
         required: true
-        example: '11999999999'
+        example: '1199999999'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -284,7 +284,7 @@ endpoints:
         name: phone_hidden
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -320,13 +320,107 @@ endpoints:
         required: false
         example:
           -
-            key: brand
+            key: BRAND
             value: Honda
           -
-            key: model
+            key: MODEL
             value: Civic
         type: 'object[]'
         enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      brand:
+        custom: []
+        name: brand
+        description: 'Vehicle brand (optional). Must not be greater than 255 characters.'
+        required: false
+        example: Honda
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      model:
+        custom: []
+        name: model
+        description: 'Vehicle model (optional). Must not be greater than 255 characters.'
+        required: false
+        example: Civic
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      year:
+        custom: []
+        name: year
+        description: 'Vehicle year (optional). Must be at least 1900. Must not be greater than 2027.'
+        required: false
+        example: 2020
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      color:
+        custom: []
+        name: color
+        description: 'Vehicle color (optional). Must not be greater than 100 characters.'
+        required: false
+        example: Preto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      fuel_type:
+        custom: []
+        name: fuel_type
+        description: 'Fuel type: gasoline, diesel, electric, hybrid (optional). Must not be greater than 100 characters.'
+        required: false
+        example: Gasolina
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      transmission:
+        custom: []
+        name: transmission
+        description: 'Transmission type: automatic, manual.'
+        required: false
+        example: automatic
+        type: string
+        enumValues:
+          - manual
+          - automatic
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      mileage:
+        custom: []
+        name: mileage
+        description: 'Mileage in kilometers (optional). Must be at least 0.'
+        required: false
+        example: 50000
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      doors:
+        custom: []
+        name: doors
+        description: 'Number of doors: 2, 3, 4, 5.'
+        required: false
+        example: 4
+        type: integer
+        enumValues:
+          - 2
+          - 3
+          - 4
+          - 5
         exampleWasSpecified: false
         nullable: true
         deprecated: false
@@ -360,18 +454,26 @@ endpoints:
       currency: ngz
       type: u
       zipcode: '01201000'
-      phone: '11999999999'
-      phone_hidden: false
+      phone: '1199999999'
+      phone_hidden: true
       images:
         - 'http://rempel.com/sunt-nihil-accusantium-harum-mollitia'
       video_url: 'https://youtube.com/watch?v=abc'
       attributes:
         -
-          key: brand
+          key: BRAND
           value: Honda
         -
-          key: model
+          key: MODEL
           value: Civic
+      brand: Honda
+      model: Civic
+      year: 2020
+      color: Preto
+      fuel_type: Gasolina
+      transmission: automatic
+      mileage: 50000
+      doors: 4
     fileParameters: []
     responses: []
     responseFields: []
@@ -407,14 +509,14 @@ endpoints:
         name: vehicle_id
         description: 'The ID of the vehicle.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      vehicle_id: 1
+      vehicle_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -553,6 +655,100 @@ endpoints:
         exampleWasSpecified: false
         nullable: true
         deprecated: false
+      brand:
+        custom: []
+        name: brand
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: h
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      model:
+        custom: []
+        name: model
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: w
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      year:
+        custom: []
+        name: year
+        description: 'Must be at least 1900. Must not be greater than 2027.'
+        required: false
+        example: 22
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      color:
+        custom: []
+        name: color
+        description: 'Must not be greater than 100 characters.'
+        required: false
+        example: 'y'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      fuel_type:
+        custom: []
+        name: fuel_type
+        description: 'Must not be greater than 100 characters.'
+        required: false
+        example: k
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      transmission:
+        custom: []
+        name: transmission
+        description: ''
+        required: false
+        example: automatic
+        type: string
+        enumValues:
+          - manual
+          - automatic
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      mileage:
+        custom: []
+        name: mileage
+        description: 'Must be at least 0.'
+        required: false
+        example: 54
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      doors:
+        custom: []
+        name: doors
+        description: ''
+        required: false
+        example: 2
+        type: integer
+        enumValues:
+          - 2
+          - 3
+          - 4
+          - 5
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
       'attributes[].key':
         custom: []
         name: 'attributes[].key'
@@ -588,6 +784,14 @@ endpoints:
       images:
         - 'http://crooks.biz/et-fugiat-sunt-nihil-accusantium'
       video_url: 'http://tillman.com/'
+      brand: h
+      model: w
+      year: 22
+      color: 'y'
+      fuel_type: k
+      transmission: automatic
+      mileage: 54
+      doors: 2
       attributes:
         -
           key: architecto
@@ -627,14 +831,14 @@ endpoints:
         name: vehicle_id
         description: 'The ID of the vehicle.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      vehicle_id: 1
+      vehicle_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -674,14 +878,14 @@ endpoints:
         name: vehicle_id
         description: 'The ID of the vehicle.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      vehicle_id: 1
+      vehicle_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -717,6 +921,279 @@ endpoints:
       Accept: application/json
     urlParameters: []
     cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/attributes/ml/{categoryId}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      categoryId:
+        custom: []
+        name: categoryId
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      categoryId: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/attributes/olx/{categoryId}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      categoryId:
+        custom: []
+        name: categoryId
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      categoryId: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/attributes/ml/{categoryId}/validate'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      categoryId:
+        custom: []
+        name: categoryId
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      categoryId: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      attributes:
+        custom: []
+        name: attributes
+        description: ''
+        required: true
+        example:
+          - []
+        type: 'object[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      'attributes[].key':
+        custom: []
+        name: 'attributes[].key'
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      'attributes[].value':
+        custom: []
+        name: 'attributes[].value'
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      attributes:
+        -
+          key: architecto
+          value: architecto
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/attributes/ml/{categoryId}/refresh'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      categoryId:
+        custom: []
+        name: categoryId
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      categoryId: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/attributes/olx/{categoryId}/refresh'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      categoryId:
+        custom: []
+        name: categoryId
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      categoryId: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -1068,7 +1545,7 @@ endpoints:
         name: is_active
         description: 'Enable/disable company.'
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -1077,7 +1554,7 @@ endpoints:
     cleanBodyParameters:
       name: b
       email: zbailey@example.net
-      is_active: true
+      is_active: false
     fileParameters: []
     responses: []
     responseFields: []
@@ -1351,7 +1828,7 @@ endpoints:
         name: is_active
         description: 'Enable/disable company.'
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -1360,7 +1837,7 @@ endpoints:
     cleanBodyParameters:
       name: b
       email: zbailey@example.net
-      is_active: true
+      is_active: false
     fileParameters: []
     responses: []
     responseFields: []

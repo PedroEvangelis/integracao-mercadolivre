@@ -16,7 +16,8 @@ class AdminCompanyController extends Controller
     public function index(Request $request): JsonResponse
     {
         $query = Company::query()
-            ->select(['id', 'name', 'email', 'is_active', 'is_admin', 'created_at', 'updated_at']);
+            ->select(['id', 'name', 'email', 'is_active', 'is_admin', 'created_at', 'updated_at'])
+            ->selectRaw('CASE WHEN third_party_token IS NOT NULL AND third_party_token != "" THEN 1 ELSE 0 END as has_token');
 
         if ($request->has('search')) {
             $query->where(function ($q) use ($request) {

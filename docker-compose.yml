@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   nginx:
@@ -31,6 +31,8 @@ services:
     working_dir: /var/www
     volumes:
       - .:/var/www
+      - ./storage:/var/www/storage
+      - ./bootstrap/cache:/var/www/bootstrap/cache
     ports:
       - "8000:8000"
     depends_on:
@@ -52,8 +54,14 @@ services:
       - QUEUE_CONNECTION=redis
     networks:
       - ml-network
-    command: sh -c "php artisan serve --host=0.0.0.0 --port=8000"
+    command: php-fpm
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "php-fpm", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 
   queue:
     build:
@@ -63,6 +71,8 @@ services:
     working_dir: /var/www
     volumes:
       - .:/var/www
+      - ./storage:/var/www/storage
+      - ./bootstrap/cache:/var/www/bootstrap/cache
     depends_on:
       mysql:
         condition: service_healthy
@@ -95,6 +105,8 @@ services:
     working_dir: /var/www
     volumes:
       - .:/var/www
+      - ./storage:/var/www/storage
+      - ./bootstrap/cache:/var/www/bootstrap/cache
     depends_on:
       mysql:
         condition: service_healthy
@@ -156,33 +168,27 @@ services:
       start_period: 10s
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --appendonly yes
 
-  redis-commander:
-    image: rediscommander/redis-commander:latest
-    container_name: ml-redis-commander
-    ports:
-      - "8081:8081"
-    environment:
-      - REDIS_HOSTS=local:redis:6379
-    networks:
-      - ml-network
-    depends_on:
-      - redis
-    restart: unless-stopped
-
   vite:
-    image: node:20-slim
+    build:
+      context: .
+      dockerfile: Dockerfile.vite
     container_name: ml-vite
     working_dir: /var/www
     volumes:
-      - .:/var/www:delegated
+      - ./resources/js:/var/www/resources/js:ro
+      - ./resources/css:/var/www/resources/css:ro
+      - ./vite.config.ts:/var/www/vite.config.ts:ro
+      - ./tailwind.config.js:/var/www/tailwind.config.js:ro
+      - ./postcss.config.js:/var/www/postcss.config.js:ro
+      - ./package.json:/var/www/package.json:ro
+      - ./tsconfig.json:/var/www/tsconfig.json:ro
     ports:
       - "5173:5173"
-    command: sh -c "npm install && npm run dev -- --host"
+    command: sh -c "npm run dev -- --host"
     networks:
       - ml-network
     depends_on:
       - app
-    user: root
 
 networks:
   ml-network:

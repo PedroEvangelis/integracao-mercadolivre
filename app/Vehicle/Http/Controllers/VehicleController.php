@@ -19,9 +19,14 @@ class VehicleController extends Controller
 
     public function index(Request $request)
     {
-        $vehicles = $request->user()->vehicles()
-            ->with('attributes')
-            ->paginate(20);
+        $query = $request->user()->vehicles()
+            ->with('attributes');
+
+        if ($request->has('status')) {
+            $query->where('status', $request->input('status'));
+        }
+
+        $vehicles = $query->paginate(20);
 
         return response()->json($vehicles);
     }
