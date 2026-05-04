@@ -1,149 +1,235 @@
-# ML Integration
+# ML/OLX Vehicle Integration
 
 Microsserviço Laravel para publicação de veículos no Mercado Livre e OLX.
 
+---
+
 ## Quick Start
+
+```bash
+# 1. Iniciar containers
+docker-compose up -d --build
+
+# 2. Migrar banco
+docker-compose exec app php artisan migrate --force
+
+# 3. Criar dados iniciais (empresa admin)
+docker-compose exec app php artisan db:seed
+```
+
+**O projeto rodará em:** `http://localhost:8000`
+
+---
+
+## Documentação da API
+
+A documentação da API está disponível em: `/api/docs`
+
+**Gerada com**: Scribe (knuckleswtf/scribe)  
+**Comando para regenerar**: `php artisan scribe:generate`
+
+---
+
+## Autenticação e Tokens
+
+### Token (third_party_token)
+
+O projeto usa **apenas um tipo de token** para todas as operações.
+
+#### Obter Token (Apenas Admin)
+
+| | |
+|---|---|
+| **Rota** | `POST /api/auth/token` |
+| **Body** | `{ "email": "demo@mlintegration.local", "password": "demo123" }` |
+| **Response** | `{ "token": "xxx", "token_type": "third_party_token", "company": {...} }` |
+
+#### Utilização
+
+```
+Authorization: Bearer <token>
+```
+
+#### Funcionalidades por Tipo
+
+| Recurso | Admin | Não-Admin |
+|---------|-------|-----------|
+| GET /api/vehicles | ✅ | ✅ |
+| POST /api/vehicles | ✅ | ✅ |
+| POST /api/vehicles/{id}/publish | ✅ | ✅ |
+| GET /api/integrations | ✅ | ✅ |
+| POST /api/integrations/auth-url | ✅ | ✅ |
+| GET /api/admin/companies | ✅ | ❌ |
+| POST /api/admin/companies | ✅ | ❌ |
+
+**Nota**: Empresas não-admin NÃO podem fazer login via API (403). O admin gera o token delas via endpoint `/api/admin/companies/{id}/reset-token`.
+
+---
+
+## Fluxo: Conectar Marketplace (OAuth)
+
+### Passo 1: Obter Token Admin
+```http
+POST {{base_url}}/api/auth/token
+Content-Type: application/json
+
+{ "email": "demo@mlintegration.local", "password": "demo123" }
+```
+Salve o `token` retornado.
+
+### Passo 2: Obter URL de Autorização
+```http
+POST {{base_url}}/api/integrations/auth-url
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "provider": "ml" }
+```
+Response retorna `url` (URL de autorização do Mercado Livre).
+
+### Passo 3: Autorizar no Browser
+Abra a `url` retornada no browser, faça login no Mercado Livre e autorize o app.
+
+### Passo 4: Callback
+O Mercado Livre redireciona para:
+```
+{{base_url}}/api/integrations/ml/callback?code=XXX&state=1
+```
+A integração será criada automaticamente.
+
+### Repetir para OLX
+Substitua `provider: "ml"` por `provider: "olx"` no Passo 2.
+
+---
+
+## Fluxo: Publicar Veículo
+
+### Opção A: Admin Faz Tudo
+
+1. Obter token admin (Passo 1 do fluxo OAuth)
+
+2. Criar veículo:
+```http
+POST {{base_url}}/api/vehicles
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{
+  "title": "Honda Civic 2020",
+  "price": 85000,
+  "zipcode": "01201000",
+  "phone": "1199999999"
+}
+```
+
+3. Publicar veículo:
+```http
+POST {{base_url}}/api/vehicles/{vehicle_id}/publish
+Authorization: Bearer {{admin_token}}
+```
+
+### Opção B: Empresa Não-Admin
+
+1. Admin cria empresa:
+```http
+POST {{base_url}}/api/admin/companies
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{ 
+  "name": "Empresa Teste", 
+  "email": "teste@empresa.com", 
+  "password": "senha123" 
+}
+```
+
+2. Admin gera token para empresa:
+```http
+POST {{base_url}}/api/admin/companies/{company_id}/reset-token
+Authorization: Bearer {{admin_token}}
+```
+Response retorna o novo `third_party_token` da empresa.
+
+3. Empresa cria veículo (usando seu token):
+```http
+POST {{base_url}}/api/vehicles
+Authorization: Bearer {{company_token}}
+Content-Type: application/json
+
+{
+  "title": "Honda Civic 2020",
+  "price": 85000,
+  "zipcode": "01201000",
+  "phone": "1199999999"
+}
+```
+
+4. Publicar veículo:
+```http
+POST {{base_url}}/api/vehicles/{vehicle_id}/publish
+Authorization: Bearer {{company_token}}
+```
+
+---
+
+## Credenciais
+
+| | |
+|---|---|
+| **Email** | `demo@mlintegration.local` |
+| **Senha** | `demo123` |
+| **Admin** | ✅ Sim |
+| **third_party_token** | Gerado automaticamente no login |
+
+---
+
+## Verificação Rápida
+
+1. ✅ `docker-compose up -d --build`
+2. ✅ `docker-compose exec app php artisan migrate --force`
+3. ✅ `docker-compose exec app php artisan db:seed`
+4. ✅ POST /api/auth/token → copiar token
+5. ✅ GET /api/vehicles com token → 200
+6. ✅ GET /api/admin/companies com token → 200 (admin OK)
+7. ✅ GET /api/docs → documentação carrega
+
+---
+
+## Endpoints Principais
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| POST | /api/auth/token | Login admin (gera token) |
+| GET | /api/vehicles | Listar veículos |
+| POST | /api/vehicles | Criar veículo |
+| POST | /api/vehicles/{id}/publish | Publicar |
+| GET | /api/integrations | Listar integrações |
+| POST | /api/integrations/auth-url | Gerar URL OAuth |
+| GET/POST/PATCH/DELETE | /api/admin/companies | CRUD admin |
+
+---
+
+## Comandos Úteis
 
 ```bash
 # Iniciar
 docker-compose up -d --build
 
-# Migrar
-docker-compose exec app php artisan migrate --force
+# Parar
+docker-compose down
 
-#Seed (cria empresa admin automática)
-docker-compose exec app php artisan db:seed
+# Logs
+docker-compose logs -f app
 
 # Testes
-docker-compose exec app ./vendor/bin/phpunit
+docker-compose exec app ./vendor/bin/phpunit --no-coverage
 ```
 
-## Credenciais Demo
-
-Após o seed, uma empresa admin é criada automaticamente:
-
-| Campo | Valor |
-|-------|-------|
-| Email | `demo@mlintegration.local` |
-| Senha | `demo123` |
-| third_party_token | Exibido nooutput do seed, store em `companies.third_party_token` |
-
-## Stack
-
-| Componente | Versão |
-|------------|--------|
-| Laravel | 13.x |
-| PHP | 8.3+ |
-| MySQL | 8.0 |
-| Redis | 7.x |
-| Nginx | alpine |
-
-## Ambiente
-
-```bash
-# .env required vars
-DB_CONNECTION=mysql
-DB_HOST=ml-mysql
-DB_DATABASE=ml_integration
-DB_USERNAME=root
-DB_PASSWORD=
-
-REDIS_HOST=ml-redis
-
-MERCADO_LIVRE_CLIENT_ID=
-MERCADO_LIVRE_CLIENT_SECRET=
-MERCADO_LIVRE_REDIRECT_URI=
-
-OLX_CLIENT_ID=
-OLX_CLIENT_SECRET=
-OLX_REDIRECT_URI=
-```
+---
 
 ## Arquitetura
 
-```
-app/
-├── Company/       # Empresas (tenants)
-├── Integration/   # OAuth ML/OLX + Adapters
-├── Vehicle/       # Veículos + Jobs de Publicação
-└── Http/
-    └── Middleware/
-        ├── AuthenticateToken.php   # Detecta tipo auth
-        ├── ThirdPartyOnly.php  # API Externa
-        ├── SessionOnly.php   # Painel
-        └── AdminOnly.php    # Admin
-```
-
-## Autenticação
-
-| Token | Armazenamento | Uso |
-|-------|---------------|-----|
-| thirdParty | `Company.third_party_token` | Sistemas externos (CRUD) |
-| session | Sanctum (personal_access_tokens) | Painel (leitura + publicar) |
-
-## Endpoints
-
-| Método | Endpoint | Auth | Descrição |
-|--------|----------|------|-----------|
-| POST | /api/auth/login | - | Obter token sessão |
-| POST | /api/auth/logout | SessionOnly | Logout |
-| GET/POST | /api/vehicles | ThirdPartyOrSession | Listar/Criar veículo |
-| GET/PUT/DELETE | /api/vehicles/{id} | ThirdPartyOnly | Ler/Atualizar/Deletar |
-| POST | /api/vehicles/{id}/publish | ThirdPartyOrSession | Publicar |
-| GET | /api/integrations | SessionOnly | Listar integrações |
-| GET/POST | /api/integrations/auth-url | SessionOnly | Obter URL OAuth |
-| GET | /api/integrations/{provider}/callback | - | Callback OAuth |
-| GET/PATCH | /api/companies/me | SessionOnly | Perfil |
-| GET/POST/... | /api/admin/companies | AdminOnly | CRUD Admin |
-
-## Banco
-
-| Tabela | Propósito |
-|--------|-----------|
-| companies | Empresas (nome, email, third_party_token) |
-| integrations | Tokens ML/OLX (provider, access_token, refresh_token) |
-| vehicles | Anúncios de veículos |
-| vehicle_attributes | Especificações (marca, modelo, ano) |
-| publications | Status por integração |
-| personal_access_tokens | Sessões Sanctum |
-
-## Jobs
-
-```bash
-# Queue worker (roda no container ml-queue)
-docker-compose exec app php artisan queue:work --sleep=3
-
-# Scheduler (roda no container ml-scheduler)
-docker-compose exec app php artisan schedule:work
-```
-
-## Testes
-
-```bash
-# Testes unitários
-docker-compose exec app ./vendor/bin/phpunit tests/Unit
-
-# Arquivo único
-docker-compose exec app ./vendor/bin/phpunit tests/Unit/VehicleServiceTest.php
-
-# Com coverage
-docker-compose exec app ./vendor/bin/phpunit --coverage-text
-```
-
-## Containers Docker
-
-| Serviço | Porta | Propósito |
-|---------|-------|-----------|
-| ml-nginx | 80, 443 | Servidor web |
-| ml-app | 9000 | PHP-FPM |
-| ml-queue | - | Queue worker |
-| ml-mysql | 3306 | Banco de dados |
-| ml-redis | 6379 | Cache/Queue |
-| ml-redis-commander | 8081 | UI Redis (dev) |
-
-## Estrutura do Projeto
-
-- Feature-first: `app/Vehicle/`, `app/Integration/`, `app/Company/`
-- Padrão: Controllers → Services → Adapters
-- Publicação assíncrona via Redis queue
-- Falhas de integração independentes (cada marketplace separado)
+- **Stack**: Laravel 13, PHP 8.3+, MySQL 8.0, Redis 7.x
+- **Padrão**: Controllers → Services (Model, Service, Controller)
+- **Filas**: Redis queue para publicações assíncronas
+- **Auth**: third_party_token (NÃO usa Sanctum)
