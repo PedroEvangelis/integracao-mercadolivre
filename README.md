@@ -233,3 +233,68 @@ docker-compose exec app ./vendor/bin/phpunit --no-coverage
 - **Padrão**: Controllers → Services (Model, Service, Controller)
 - **Filas**: Redis queue para publicações assíncronas
 - **Auth**: third_party_token (NÃO usa Sanctum)
+
+---
+
+## Variáveis de Ambiente para execução
+
+Crie um arquivo `.env` baseado no `.env.example` com as seguintes variáveis obrigatórias:
+
+### Aplicação
+
+| Variável | Descrição | Exemplo |
+|----------|-----------|---------|
+| `APP_NAME` | Nome da aplicação | `ML Integration` |
+| `APP_ENV` | Ambiente (`production`) | `production` |
+| `APP_DEBUG` | Debug (deve ser `false` em produção) | `false` |
+| `APP_URL` | URL base da aplicação | `https://seu-dominio.com` |
+| `APP_KEY` | Chave da aplicação (gerar com `php artisan key:generate`) | `base64:...` |
+
+### Banco de Dados
+
+| Variável | Descrição | Exemplo |
+|----------|-----------|---------|
+| `DB_CONNECTION` | Driver do banco | `mysql` |
+| `DB_HOST` | Host do banco | `mysql` |
+| `DB_PORT` | Porta do banco | `3306` |
+| `DB_DATABASE` | Nome do banco | `ml_integration` |
+| `DB_USERNAME` | Usuário do banco | `root` |
+| `DB_PASSWORD` | Senha do banco | `root` |
+
+### Redis
+
+| Variável | Descrição | Exemplo |
+|----------|-----------|---------|
+| `REDIS_HOST` | Host do Redis | `redis` |
+| `REDIS_PORT` | Porta do Redis | `6379` |
+
+### Mercado Livre (Obrigatório)
+
+Obtenha as credenciais em: https://developers.mercadolivre.com.br/
+
+| Variável | Descrição | Exemplo |
+|----------|-----------|---------|
+| `MERCADO_LIVRE_CLIENT_ID` | App ID do Mercado Livre | `123456789` |
+| `MERCADO_LIVRE_CLIENT_SECRET` | Secret do Mercado Livre | `seu_client_secret` |
+| `MERCADO_LIVRE_REDIRECT_URI` | URI de callback (deve ser cadastrada no app) | `https://seu-dominio.com/api/integrations/ml/callback` |
+| `MERCADO_LIVRE_SITE_ID` | Site ID (MLB = Brasil) | `MLB` |
+
+### OLX (Opcional)
+
+| Variável | Descrição | Exemplo |
+|----------|-----------|---------|
+| `OLX_CLIENT_ID` | App ID da OLX | `123456789` |
+| `OLX_CLIENT_SECRET` | Secret da OLX | `seu_client_secret` |
+| `OLX_REDIRECT_URI` | URI de callback | `https://seu-dominio.com/api/integrations/olx/callback` |
+
+### Email
+
+| Variável | Descrição | Exemplo |
+|----------|-----------|---------|
+| `MAIL_MAILER` | Driver de email | `smtp` |
+| `MAIL_HOST` | Host SMTP | `smtp.gmail.com` |
+| `MAIL_PORT` | Porta SMTP | `587` |
+| `MAIL_USERNAME` | Usuário SMTP | `noreply@dominio.com` |
+| `MAIL_PASSWORD` | Senha SMTP | `sua_senha` |
+| `MAIL_ENCRYPTION` | Criptografia | `tls` |
+| `MAIL_FROM_ADDRESS` | Email remetente | `noreply@dominio.com` |
