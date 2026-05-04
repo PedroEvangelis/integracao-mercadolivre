@@ -81,7 +81,7 @@ class IntegrationController extends Controller
                 'has_code' => !empty($code),
                 'has_state' => !empty($state),
             ]);
-            return response()->json(['message' => 'Missing code or state parameter'], 400);
+            return redirect('/error.html');
         }
 
         $integration = Integration::find($state);
@@ -91,7 +91,7 @@ class IntegrationController extends Controller
                 'provider' => $provider,
                 'state' => $state,
             ]);
-            return response()->json(['message' => 'Integration not found'], 404);
+            return redirect('/error.html');
         }
 
         if ($integration->provider !== $provider) {
@@ -99,7 +99,7 @@ class IntegrationController extends Controller
                 'expected' => $integration->provider,
                 'actual' => $provider,
             ]);
-            return response()->json(['message' => 'Provider mismatch'], 400);
+            return redirect('/error.html');
         }
 
         try {
@@ -114,9 +114,14 @@ class IntegrationController extends Controller
                 'provider' => $provider,
                 'error' => $e->getMessage(),
             ]);
-            return response()->json(['message' => 'Failed to process OAuth callback: ' . $e->getMessage()], 500);
+            return redirect('/error.html');
         }
 
-        return redirect(config('app.frontend_url', '/') . '/integrations?success=1');
+        $successPages = [
+            'ml' => '/success-ml.html',
+            'olx' => '/success-olx.html',
+        ];
+
+        return redirect($successPages[$provider] ?? '/success-ml.html');
     }
 }
