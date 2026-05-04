@@ -76,9 +76,19 @@ class MercadoLibreAdapter implements MarketplaceAdapterInterface
         $attrRecords = $vehicle->vehicleAttributes()->get();
         $attributes = [];
 
+        $keyMapping = [
+            'YEAR' => 'VEHICLE_YEAR',
+            'FUEL' => 'FUEL_TYPE',
+            'TRANSMISSION' => 'TRANSMISSION',
+            'COLOR' => 'COLOR',
+            'BRAND' => 'BRAND',
+            'MODEL' => 'MODEL',
+        ];
+
         foreach ($attrRecords as $attr) {
+            $mappedKey = $keyMapping[$attr->key] ?? $attr->key;
             $attributes[] = [
-                'id' => $attr->key,
+                'id' => $mappedKey,
                 'value_name' => $attr->value,
             ];
         }
@@ -87,18 +97,17 @@ class MercadoLibreAdapter implements MarketplaceAdapterInterface
 
         $payload = [
             'title' => $vehicle->title,
-            'category_id' => config('services.mercado_livre.default_category', 'MLB1744'),
-            'price' => (int) $vehicle->price,
-            'currency_id' => $vehicle->currency ?? 'BRL',
+            'category_id' => 'MLB1744',
+            'price' => (int) ($vehicle->price / 100), // Convert from cents to reais
+            'currency_id' => 'BRL',
             'buying_mode' => 'classified',
-            'listing_type_id' => 'silver',
+            'listing_type_id' => 'free',
             'available_quantity' => 1,
-            'location' => [
-                'zip_code' => $vehicle->zipcode,
-            ],
-            'images' => $vehicle->images ? array_map(fn ($url) => ['source' => $url], $vehicle->images) : [],
-            'attributes' => $attributes,
+            'condition' => 'used',
+            'pictures' => $vehicle->images ? array_map(fn ($url) => ['source' => $url], $vehicle->images) : [],
         ];
+
+        Log::channel('daily')->info('ML Payload', ['payload' => $payload, 'vehicle_id' => $vehicle->id]);
 
         if ($vehicle->description) {
             $payload['description'] = ['plain_text' => $vehicle->description];
@@ -161,10 +170,13 @@ class MercadoLibreAdapter implements MarketplaceAdapterInterface
         $body = $response->json();
         $message = $body['message'] ?? 'Unknown error';
         $error = $body['error'] ?? $body['cause'][0]['code'] ?? 'ML_ERROR';
+        $cause = $body['cause'] ?? [];
 
         Log::channel('daily')->error('ML API Error', [
             'error' => $error,
             'message' => $message,
+            'cause' => $cause,
+            'full_response' => $body,
         ]);
 
         throw new \RuntimeException("ML Error [{$error}]: {$message}");

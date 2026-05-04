@@ -11,6 +11,7 @@ use App\Vehicle\Models\Vehicle;
 use App\Integration\Models\Integration;
 use App\Publication\Models\Publication;
 use App\Integration\Services\MarketplaceService;
+use Illuminate\Support\Facades\Log;
 
 class PublishVehicleJob implements ShouldQueue
 {
@@ -32,6 +33,7 @@ class PublishVehicleJob implements ShouldQueue
         );
 
         try {
+            Log::info('Publishing vehicle', ['vehicle_id' => $this->vehicle->id, 'integration' => $this->integration->provider]);
             $externalId = $marketplaceService->publish($this->vehicle, $this->integration);
 
             $publication->update([
