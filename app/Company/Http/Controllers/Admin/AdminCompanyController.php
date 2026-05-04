@@ -9,8 +9,8 @@ use App\Company\Services\CompanyService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Knuckles\Attributes\Group;
-use Knuckles\Attributes\Response;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response;
 
 #[Group('Admin')]
 class AdminCompanyController extends Controller

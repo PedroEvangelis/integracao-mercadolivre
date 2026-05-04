@@ -6,8 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Company\Http\Requests\CompanyUpdateRequest;
 use App\Company\Services\CompanyService;
-use Knuckles\Attributes\Group;
-use Knuckles\Attributes\Response;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response;
 
 #[Group('Companies')]
 class CompanyController extends Controller

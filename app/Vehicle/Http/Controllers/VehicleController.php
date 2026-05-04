@@ -8,8 +8,8 @@ use App\Vehicle\Models\Vehicle;
 use App\Http\Requests\VehicleStoreRequest;
 use App\Http\Requests\VehicleUpdateRequest;
 use App\Vehicle\Services\VehicleService;
-use Knuckles\Attributes\Group;
-use Knuckles\Attributes\Response;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response;
 
 #[Group('Vehicles')]
 class VehicleController extends Controller

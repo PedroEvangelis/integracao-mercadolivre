@@ -9,8 +9,8 @@ use App\Integration\Models\Integration;
 use App\Integration\Services\IntegrationService;
 use App\Integration\Http\Requests\IntegrationAuthUrlRequest;
 use App\Integration\Http\Requests\IntegrationUpdateRequest;
-use Knuckles\Attributes\Group;
-use Knuckles\Attributes\Response;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response;
 
 #[Group('Integrations')]
 class IntegrationController extends Controller

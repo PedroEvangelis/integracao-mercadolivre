@@ -5,7 +5,7 @@ namespace App\Integration\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Integration\Services\AttributeCacheService;
-use Knuckles\Attributes\Group;
+use Knuckles\Scribe\Attributes\Group;
 
 #[Group('Integrations')]
 class AttributeController extends Controller
