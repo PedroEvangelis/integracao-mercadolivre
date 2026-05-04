@@ -5,12 +5,17 @@ namespace App\Company\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Company\Http\Requests\CompanyUpdateRequest;
+use App\Company\Services\CompanyService;
 use Knuckles\Attributes\Group;
 use Knuckles\Attributes\Response;
 
 #[Group('Companies')]
 class CompanyController extends Controller
 {
+    public function __construct(
+        private CompanyService $companyService
+    ) {}
+
     #[Response(['application/json'], 200, '{"data": {...}}')]
     public function me(Request $request)
     {
@@ -21,13 +26,13 @@ class CompanyController extends Controller
 
     public function updateMe(CompanyUpdateRequest $request)
     {
-        $company = $request->user();
-
-        $data = $request->only(['name', 'email']);
-        $company->update($data);
+        $company = $this->companyService->updateMe(
+            $request->user(),
+            $request->only(['name', 'email'])
+        );
 
         return response()->json([
-            'data' => $company->fresh(),
+            'data' => $company,
             'message' => 'Profile updated successfully',
         ]);
     }

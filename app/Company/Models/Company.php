@@ -4,14 +4,10 @@ namespace App\Company\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Hash;
-use Laravel\Sanctum\HasApiTokens;
 
-class Company extends Authenticatable
+class Company extends Model
 {
-    use HasApiTokens;
-
     protected $fillable = [
         'name',
         'email',

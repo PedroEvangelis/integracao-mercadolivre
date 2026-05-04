@@ -56,47 +56,16 @@ class AttributeController extends Controller
             'attributes.*.value' => 'required|string',
         ]);
 
-        $attributes = $this->attributeService->getMlAttributes($categoryId);
+        $result = $this->attributeService->validateMlAttributes($categoryId, $validated['attributes']);
 
-        if ($attributes === null) {
+        if (isset($result['error'])) {
             return response()->json([
-                'error' => 'Unable to validate - could not fetch attributes',
+                'error' => $result['error'],
                 'category_id' => $categoryId,
             ], 502);
         }
 
-        $invalid = [];
-        $warnings = [];
-
-        foreach ($validated['attributes'] as $attr) {
-            $key = strtoupper($attr['key']);
-
-            if (!isset($attributes[$key])) {
-                $warnings[] = "Attribute '{$attr['key']}' is not recognized (will be sent as custom)";
-                continue;
-            }
-
-            $attrDef = $attributes[$key];
-
-            if ($attrDef['value_type'] === 'list' && !empty($attrDef['values'])) {
-                $allowedValues = array_column($attrDef['values'], 'name');
-                $validValues = array_map('strtolower', $allowedValues);
-
-                if (!in_array(strtolower($attr['value']), $validValues)) {
-                    $invalid[] = [
-                        'key' => $attr['key'],
-                        'value' => $attr['value'],
-                        'allowed' => array_slice($allowedValues, 0, 10),
-                    ];
-                }
-            }
-        }
-
-        return response()->json([
-            'valid' => empty($invalid),
-            'invalid' => $invalid,
-            'warnings' => $warnings,
-        ]);
+        return response()->json($result);
     }
 
     public function refreshMl(string $categoryId)

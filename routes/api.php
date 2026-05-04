@@ -3,21 +3,17 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AdminOnly;
 use App\Http\Middleware\ThirdPartyToken;
-use App\Http\Middleware\AuthenticateSession;
-use App\Http\Controllers\AuthController;
+use App\Company\Http\Controllers\AuthController;
 
 Route::post('/auth/token', [AuthController::class, 'login']);
 
 Route::middleware(ThirdPartyToken::class)->group(function () {
+    Route::get('/vehicles', [\App\Vehicle\Http\Controllers\VehicleController::class, 'index']);
+    Route::get('/vehicles/{vehicle}', [\App\Vehicle\Http\Controllers\VehicleController::class, 'show']);
     Route::post('/vehicles', [\App\Vehicle\Http\Controllers\VehicleController::class, 'store']);
     Route::put('/vehicles/{vehicle}', [\App\Vehicle\Http\Controllers\VehicleController::class, 'update']);
     Route::delete('/vehicles/{vehicle}', [\App\Vehicle\Http\Controllers\VehicleController::class, 'destroy']);
     Route::post('/vehicles/{vehicle}/publish', [\App\Vehicle\Http\Controllers\VehicleController::class, 'publish']);
-});
-
-Route::middleware(AuthenticateSession::class)->group(function () {
-    Route::get('/vehicles', [\App\Vehicle\Http\Controllers\VehicleController::class, 'index']);
-    Route::get('/vehicles/{vehicle}', [\App\Vehicle\Http\Controllers\VehicleController::class, 'show']);
 
     Route::get('/integrations', [\App\Integration\Http\Controllers\IntegrationController::class, 'index']);
     Route::post('/integrations/auth-url', [\App\Integration\Http\Controllers\IntegrationController::class, 'authUrl']);
@@ -41,7 +37,7 @@ Route::middleware(AuthenticateSession::class)->group(function () {
     });
 });
 
-Route::get('/integrations/ml/callback', [\App\Integration\Http\Controllers\IntegrationController::class, 'callback']);
-Route::get('/integrations/olx/callback', [\App\Integration\Http\Controllers\IntegrationController::class, 'callback']);
+Route::get('/integrations/{provider}/callback', [\App\Integration\Http\Controllers\IntegrationController::class, 'callback'])
+    ->where('provider', 'ml|olx');
 
 Route::view('/api/docs', 'scribe.index')->name('scribe');

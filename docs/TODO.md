@@ -239,11 +239,22 @@
 ### 📋 Pendente (Revisão)
 
 - [ ] Revisar AuthController - separar login de thirdParty
+  - **BUG CONHECIDO**: `POST /api/auth/token` retorna 500 - `Class "App\Http\Controllers\Hash" not found`
+  - **Correção**: Adicionar `use Illuminate\Support\Facades\Hash;` em AuthController (ou AuthService após refatoração)
+  - **Prioridade**: ALTA - impediu teste de API no Postman (credenciais seed: `demo@mlintegration.local` / `demo123`)
+- [ ] Refatorar todos os controllers para padrão Controllers → Services → Adapters (ver plano em docs/task.md)
+  - AuthController: criar AuthService, mover para app/Company/Http/Controllers/
+  - AdminCompanyController: criar CompanyService
+  - CompanyController: usar CompanyService
+  - IntegrationController: criar IntegrationService (mover lógica de callback)
+  - VehicleController: mover ownership checks para VehicleService
+  - AttributeController: mover validação para AttributeCacheService
 - [ ] Remover company_id do body em integrações
 - [ ] Implementar criação automática de integração via OAuth
 - [ ] Adicionar validação de ownership em todos endpoints
 - [ ] Implementar middleware para thirdParty token
 - [ ] Adicionar campo third_party_token em Company
+- [ ] Corrigir logs: usar `Log::channel('daily')` em todos os serviços (padrão AGENTS.md)
 
 ---
 

@@ -45,13 +45,13 @@ class VehicleController extends Controller
         $this->vehicleService->publish($vehicle);
 
         return response()->json([
-            'data' => $vehicle->load('attributes'),
+            'data' => $vehicle->load('vehicleAttributes'),
         ], 201);
     }
 
     public function show(Request $request, Vehicle $vehicle)
     {
-        $this->authorizeVehicle($request, $vehicle);
+        $this->vehicleService->authorize($vehicle, $request->user());
 
         return response()->json([
             'data' => $vehicle->load(['attributes', 'publications']),
@@ -60,18 +60,18 @@ class VehicleController extends Controller
 
     public function update(VehicleUpdateRequest $request, Vehicle $vehicle)
     {
-        $this->authorizeVehicle($request, $vehicle);
+        $this->vehicleService->authorize($vehicle, $request->user());
 
         $vehicle = $this->vehicleService->update($vehicle, $request->validated());
 
         return response()->json([
-            'data' => $vehicle->load('attributes'),
+            'data' => $vehicle->load('vehicleAttributes'),
         ]);
     }
 
     public function destroy(Request $request, Vehicle $vehicle)
     {
-        $this->authorizeVehicle($request, $vehicle);
+        $this->vehicleService->authorize($vehicle, $request->user());
 
         $vehicle->delete();
 
@@ -81,7 +81,7 @@ class VehicleController extends Controller
     #[Response(['application/json'], 200, '{"data": {...}, "message": "Vehicle publish processed", "data": {...}}')]
     public function publish(Request $request, Vehicle $vehicle)
     {
-        $this->authorizeVehicle($request, $vehicle);
+        $this->vehicleService->authorize($vehicle, $request->user());
 
         $integrationId = $request->query('integration_id');
 
@@ -91,12 +91,5 @@ class VehicleController extends Controller
             'message' => 'Vehicle publish processed',
             'data' => $result,
         ]);
-    }
-
-    private function authorizeVehicle(Request $request, Vehicle $vehicle): void
-    {
-        if ($vehicle->company_id !== $request->user()->id) {
-            abort(403, 'Unauthorized');
-        }
     }
 }

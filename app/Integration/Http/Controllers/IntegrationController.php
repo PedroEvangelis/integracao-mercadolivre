@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Log;
 use App\Integration\Models\Integration;
-use App\Integration\Services\OAuthService;
+use App\Integration\Services\IntegrationService;
 use App\Integration\Http\Requests\IntegrationAuthUrlRequest;
 use App\Integration\Http\Requests\IntegrationUpdateRequest;
 use Knuckles\Attributes\Group;
@@ -16,13 +16,13 @@ use Knuckles\Attributes\Response;
 class IntegrationController extends Controller
 {
     public function __construct(
-        private OAuthService $oauthService
+        private IntegrationService $integrationService
     ) {}
 
     #[Response(['application/json'], 200, '{"data": [...], "current_page": 1, "per_page": 20, "total": 100}')]
     public function index(Request $request)
     {
-        $integrations = $request->user()->integrations()->paginate(20);
+        $integrations = $this->integrationService->getIntegrations($request->user());
 
         return response()->json($integrations);
     }
@@ -30,46 +30,44 @@ class IntegrationController extends Controller
     #[Response(['application/json'], 200, '{"url": "https://auth.mercadolibre.com/...", "integration_id": 1}')]
     public function authUrl(IntegrationAuthUrlRequest $request)
     {
-        $integration = Integration::firstOrCreate(
-            [
-                'company_id' => $request->user()->id,
-                'provider' => $request->provider,
-            ],
-            ['is_active' => false]
+        $result = $this->integrationService->getAuthUrl(
+            $request->user(),
+            $request->provider
         );
 
-        $url = $this->oauthService->getAuthorizationUrl($integration);
-
-        return response()->json(['url' => $url, 'integration_id' => $integration->id]);
+        return response()->json([
+            'url' => $result['url'],
+            'integration_id' => $result['integration']->id
+        ]);
     }
 
     public function update(IntegrationUpdateRequest $request, Integration $integration)
     {
-        if ($integration->company_id !== $request->user()->id) {
-            return response()->json(['message' => 'Unauthorized'], 403);
-        }
+        try {
+            $updated = $this->integrationService->update(
+                $integration,
+                $request->only(['is_active']),
+                $request->user()
+            );
 
-        if ($request->has('is_active')) {
-            $integration->update([
-                'is_active' => filter_var($request->is_active, FILTER_VALIDATE_BOOLEAN),
+            return response()->json([
+                'data' => $updated,
+                'message' => 'Integration updated successfully',
             ]);
+        } catch (\Exception $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
         }
-
-        return response()->json([
-            'data' => $integration->fresh(),
-            'message' => 'Integration updated successfully',
-        ]);
     }
 
     public function destroy(Request $request, Integration $integration)
     {
-        if ($integration->company_id !== $request->user()->id) {
-            return response()->json(['message' => 'Unauthorized'], 403);
+        try {
+            $this->integrationService->delete($integration, $request->user());
+
+            return response()->json(null, 204);
+        } catch (\Exception $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
         }
-
-        $integration->delete();
-
-        return response()->json(null, 204);
     }
 
     public function callback(Request $request, string $provider)
@@ -78,7 +76,7 @@ class IntegrationController extends Controller
         $state = $request->get('state');
 
         if (!$code || !$state) {
-            Log::error('OAuth callback missing parameters', [
+            Log::channel('daily')->error('OAuth callback missing parameters', [
                 'provider' => $provider,
                 'has_code' => !empty($code),
                 'has_state' => !empty($state),
@@ -89,7 +87,7 @@ class IntegrationController extends Controller
         $integration = Integration::find($state);
 
         if (!$integration) {
-            Log::error('OAuth callback integration not found', [
+            Log::channel('daily')->error('OAuth callback integration not found', [
                 'provider' => $provider,
                 'state' => $state,
             ]);
@@ -97,7 +95,7 @@ class IntegrationController extends Controller
         }
 
         if ($integration->provider !== $provider) {
-            Log::error('OAuth callback provider mismatch', [
+            Log::channel('daily')->error('OAuth callback provider mismatch', [
                 'expected' => $integration->provider,
                 'actual' => $provider,
             ]);
@@ -105,13 +103,13 @@ class IntegrationController extends Controller
         }
 
         try {
-            $this->oauthService->handleCallback($integration, $code, (string) $state);
-            Log::info('OAuth callback successful', [
+            $this->integrationService->handleCallback($integration, $code, (string) $state);
+            Log::channel('daily')->info('OAuth callback successful', [
                 'integration_id' => $integration->id,
                 'provider' => $provider,
             ]);
         } catch (\Exception $e) {
-            Log::error('OAuth callback failed', [
+            Log::channel('daily')->error('OAuth callback failed', [
                 'integration_id' => $integration->id,
                 'provider' => $provider,
                 'error' => $e->getMessage(),

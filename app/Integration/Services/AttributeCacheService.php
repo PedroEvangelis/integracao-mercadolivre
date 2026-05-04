@@ -212,4 +212,49 @@ class AttributeCacheService
 
         return false;
     }
+
+    public function validateMlAttributes(string $categoryId, array $attributes): array
+    {
+        $mlAttributes = $this->getMlAttributes($categoryId);
+
+        if ($mlAttributes === null) {
+            return [
+                'valid' => false,
+                'error' => 'Unable to validate - could not fetch attributes',
+            ];
+        }
+
+        $invalid = [];
+        $warnings = [];
+
+        foreach ($attributes as $attr) {
+            $key = strtoupper($attr['key']);
+
+            if (!isset($mlAttributes[$key])) {
+                $warnings[] = "Attribute '{$attr['key']}' is not recognized (will be sent as custom)";
+                continue;
+            }
+
+            $attrDef = $mlAttributes[$key];
+
+            if ($attrDef['value_type'] === 'list' && !empty($attrDef['values'])) {
+                $allowedValues = array_column($attrDef['values'], 'name');
+                $validValues = array_map('strtolower', $allowedValues);
+
+                if (!in_array(strtolower($attr['value']), $validValues)) {
+                    $invalid[] = [
+                        'key' => $attr['key'],
+                        'value' => $attr['value'],
+                        'allowed' => array_slice($allowedValues, 0, 10),
+                    ];
+                }
+            }
+        }
+
+        return [
+            'valid' => empty($invalid),
+            'invalid' => $invalid,
+            'warnings' => $warnings,
+        ];
+    }
 }

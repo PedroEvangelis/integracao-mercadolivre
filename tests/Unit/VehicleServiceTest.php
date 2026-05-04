@@ -213,4 +213,59 @@ class VehicleServiceTest extends TestCase
 
         $this->assertQueueNotPushed(PublishVehicleJob::class);
     }
+
+    public function test_authorize_vehicle_throws_403_for_wrong_owner(): void
+    {
+        $company1 = Company::create([
+            'name' => 'Company 1',
+            'email' => 'company1@test.com',
+            'password' => 'test',
+            'is_active' => true,
+        ]);
+
+        $company2 = Company::create([
+            'name' => 'Company 2',
+            'email' => 'company2@test.com',
+            'password' => 'test',
+            'is_active' => true,
+        ]);
+
+        $vehicle = Vehicle::create([
+            'company_id' => $company1->id,
+            'title' => 'Company 1 Vehicle',
+            'price' => 50000,
+            'zipcode' => '01000000',
+            'phone' => '1111111111',
+            'status' => 'pending',
+        ]);
+
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Unauthorized');
+        $this->expectExceptionCode(403);
+
+        $this->service->authorize($vehicle, $company2);
+    }
+
+    public function test_authorize_vehicle_passes_for_correct_owner(): void
+    {
+        $company = Company::create([
+            'name' => 'Test Company',
+            'email' => 'test@test.com',
+            'password' => 'test',
+            'is_active' => true,
+        ]);
+
+        $vehicle = Vehicle::create([
+            'company_id' => $company->id,
+            'title' => 'Test Vehicle',
+            'price' => 50000,
+            'zipcode' => '01000000',
+            'phone' => '1111111111',
+            'status' => 'pending',
+        ]);
+
+        $result = $this->service->authorize($vehicle, $company);
+
+        $this->assertTrue($result);
+    }
 }

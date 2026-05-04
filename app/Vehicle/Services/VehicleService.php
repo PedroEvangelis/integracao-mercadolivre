@@ -223,4 +223,18 @@ class VehicleService
             'skipped' => $skipped,
         ];
     }
+
+    public function authorize(Vehicle $vehicle, $company): bool
+    {
+        if ($vehicle->company_id !== $company->id) {
+            Log::channel('daily')->warning('Vehicle authorization failed', [
+                'vehicle_id' => $vehicle->id,
+                'company_id' => $company->id,
+                'vehicle_company_id' => $vehicle->company_id,
+            ]);
+            throw new \Exception('Unauthorized', 403);
+        }
+
+        return true;
+    }
 }
