@@ -50,6 +50,9 @@ services:
       - REDIS_PORT=6379
       - CACHE_DRIVER=redis
       - QUEUE_CONNECTION=redis
+      - MERCADO_LIVRE_CLIENT_ID=${MERCADO_LIVRE_CLIENT_ID}
+      - MERCADO_LIVRE_CLIENT_SECRET=${MERCADO_LIVRE_CLIENT_SECRET}
+      - MERCADO_LIVRE_REDIRECT_URI=${MERCADO_LIVRE_REDIRECT_URI}
     networks:
       - ml-network
     restart: unless-stopped

@@ -32,6 +32,8 @@ RUN mkdir -p /var/www/bootstrap/cache /var/www/storage/logs \
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
+COPY docker/php-fpm-custom.conf /usr/local/etc/php-fpm.d/custom.conf
+
 EXPOSE 9000
 
 CMD ["entrypoint.sh"]

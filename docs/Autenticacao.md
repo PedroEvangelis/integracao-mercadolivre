@@ -90,7 +90,7 @@ Para facilitar a referência, os tokens são nomeados:
 | POST | /api/vehicles/{id}/publish | session | Publicar veículo |
 | GET | /api/integrations | session | Listar integrações |
 | GET | /api/integrations/{id}/auth-url | session | Gerar URL OAuth |
-| GET | /api/integrations/{id}/callback | - | Callback OAuth |
+| GET | /api/integrations/{provider}/callback | - | Callback OAuth (ml/olx) |
 | GET/PATCH | /api/companies/me | session | Dados do usuário |
 | GET | /api/admin/companies | session (admin) | Listar empresas |
 | POST | /api/admin/companies | session (admin) | Criar empresa |
@@ -225,11 +225,12 @@ O schedule de refresh está configurado em `app/Console/Kernel.php`:
 
 ```php
 protected function schedule(Schedule $schedule): void
-{
-    $schedule->call(function () {
-        $integrations = Integration::where('is_active', true)
-            ->where('expires_at', '<=', now()->addMinutes(5))
-            ->get();
+    {
+        $schedule->call(function () {
+            $integrations = Integration::where('is_active', true)
+                ->where('expires_at', '<=', now()->addMinutes(10))
+                ->where('expires_at', '>', now())
+                ->get();
 
         foreach ($integrations as $integration) {
             app(OAuthService::class)->refreshToken($integration);
@@ -238,7 +239,7 @@ protected function schedule(Schedule $schedule): void
 }
 ```
 
-Executado a cada hora, verifica tokens que expiram em até 5 minutos e renova automaticamente.
+Executado a cada hora, verifica tokens que expiram em até 10 minutos e renova automaticamente.
 
 ---
 

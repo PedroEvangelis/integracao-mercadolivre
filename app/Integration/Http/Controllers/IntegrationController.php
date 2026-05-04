@@ -4,6 +4,7 @@ namespace App\Integration\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 use App\Integration\Models\Integration;
 use App\Integration\Services\OAuthService;
 use App\Integration\Http\Requests\IntegrationAuthUrlRequest;
@@ -73,23 +74,50 @@ class IntegrationController extends Controller
 
     public function callback(Request $request, string $provider)
     {
-        $companyId = $request->get('company_id') ?? $request->session()->get('company_id');
         $code = $request->get('code');
         $state = $request->get('state');
 
-        if (!$companyId) {
-            return response()->json(['message' => 'Company not identified'], 400);
+        if (!$code || !$state) {
+            Log::error('OAuth callback missing parameters', [
+                'provider' => $provider,
+                'has_code' => !empty($code),
+                'has_state' => !empty($state),
+            ]);
+            return response()->json(['message' => 'Missing code or state parameter'], 400);
         }
 
-        $integration = Integration::firstOrCreate(
-            [
-                'company_id' => $companyId,
-                'provider' => $provider,
-            ],
-            ['is_active' => false]
-        );
+        $integration = Integration::find($state);
 
-        $this->oauthService->handleCallback($integration, $code, $state);
+        if (!$integration) {
+            Log::error('OAuth callback integration not found', [
+                'provider' => $provider,
+                'state' => $state,
+            ]);
+            return response()->json(['message' => 'Integration not found'], 404);
+        }
+
+        if ($integration->provider !== $provider) {
+            Log::error('OAuth callback provider mismatch', [
+                'expected' => $integration->provider,
+                'actual' => $provider,
+            ]);
+            return response()->json(['message' => 'Provider mismatch'], 400);
+        }
+
+        try {
+            $this->oauthService->handleCallback($integration, $code, (string) $state);
+            Log::info('OAuth callback successful', [
+                'integration_id' => $integration->id,
+                'provider' => $provider,
+            ]);
+        } catch (\Exception $e) {
+            Log::error('OAuth callback failed', [
+                'integration_id' => $integration->id,
+                'provider' => $provider,
+                'error' => $e->getMessage(),
+            ]);
+            return response()->json(['message' => 'Failed to process OAuth callback: ' . $e->getMessage()], 500);
+        }
 
         return redirect(config('app.frontend_url', '/') . '/integrations?success=1');
     }

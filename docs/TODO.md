@@ -80,7 +80,7 @@
 | POST /api/vehicles/{id}/publish | session | `session` (owner) |
 | GET /api/integrations | session | `session` (owner) |
 | GET /api/integrations/{id}/auth-url | session | `session` (owner) |
-| GET /api/integrations/{id}/callback | Nenhum | OAuth callback (state) |
+| GET /api/integrations/{provider}/callback | Nenhum | OAuth callback (ml/olx, state=integration_id) |
 | GET /api/companies/me | session | `session` (owner) |
 | PATCH /api/companies/me | session | `session` (owner) |
 | GET /api/admin/companies | session (admin) | `session` + `is_admin` |
@@ -165,7 +165,7 @@
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| POST | /api/auth/login | Login |
+| POST | /api/auth/token | Login (gera session Sanctum) |
 | POST | /api/auth/logout | Logout |
 | GET | /api/vehicles | Listar veículos |
 | POST | /api/vehicles/{id}/publish | Reenvio manual |

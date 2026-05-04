@@ -20,15 +20,34 @@ security:
   -
     default: []
 paths:
-  /api/vehicles:
-    get:
+  /api/auth/token:
+    post:
       summary: ''
-      operationId: getApiVehicles
+      operationId: postApiAuthToken
       description: ''
       parameters: []
       responses: {  }
       tags:
         - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: gbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - email
+                - password
+  /api/vehicles:
     post:
       summary: ''
       operationId: postApiVehicles
@@ -91,7 +110,7 @@ paths:
                 phone_hidden:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
                   nullable: true
                 images:
                   type: array
@@ -180,15 +199,15 @@ paths:
                 - price
                 - zipcode
                 - phone
-  '/api/vehicles/{vehicle_id}':
     get:
       summary: ''
-      operationId: getApiVehiclesVehicle_id
+      operationId: getApiVehicles
       description: ''
       parameters: []
       responses: {  }
       tags:
         - Endpoints
+  '/api/vehicles/{vehicle_id}':
     put:
       summary: ''
       operationId: putApiVehiclesVehicle_id
@@ -244,7 +263,7 @@ paths:
                 phone_hidden:
                   type: boolean
                   description: ''
-                  example: false
+                  example: true
                 images:
                   type: array
                   description: 'Must be a valid URL.'
@@ -314,7 +333,7 @@ paths:
                 doors:
                   type: integer
                   description: ''
-                  example: 2
+                  example: 5
                   enum:
                     - 2
                     - 3
@@ -324,6 +343,14 @@ paths:
     delete:
       summary: ''
       operationId: deleteApiVehiclesVehicle_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    get:
+      summary: ''
+      operationId: getApiVehiclesVehicle_id
       description: ''
       parameters: []
       responses: {  }
@@ -496,7 +523,7 @@ paths:
                 is_active:
                   type: boolean
                   description: 'Enable/disable company.'
-                  example: true
+                  example: false
   '/api/companies/{company}/publications':
     get:
       summary: ''

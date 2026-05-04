@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "ML Integration API Documentation",
-        "_postman_id": "b86a3d14-c92b-4d6b-876a-d1b24b204817",
+        "_postman_id": "20acd088-f676-4b8b-92b2-5e9319324184",
         "description": "API for vehicle integration with Mercado Livre and OLX",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -20,15 +20,15 @@
             "description": "",
             "item": [
                 {
-                    "name": "GET api\/vehicles",
+                    "name": "POST api\/auth\/token",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
-                            "path": "api\/vehicles",
+                            "path": "api\/auth\/token",
                             "query": [],
-                            "raw": "{{baseUrl}}\/api\/vehicles"
+                            "raw": "{{baseUrl}}\/api\/auth\/token"
                         },
-                        "method": "GET",
+                        "method": "POST",
                         "header": [
                             {
                                 "key": "Content-Type",
@@ -39,40 +39,10 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
-                        "description": ""
-                    },
-                    "response": []
-                },
-                {
-                    "name": "GET api\/vehicles\/{vehicle_id}",
-                    "request": {
-                        "url": {
-                            "host": "{{baseUrl}}",
-                            "path": "api\/vehicles\/:vehicle_id",
-                            "query": [],
-                            "raw": "{{baseUrl}}\/api\/vehicles\/:vehicle_id",
-                            "variable": [
-                                {
-                                    "id": "vehicle_id",
-                                    "key": "vehicle_id",
-                                    "value": "16",
-                                    "description": "The ID of the vehicle."
-                                }
-                            ]
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"gbailey@example.net\",\"password\":\"architecto\"}"
                         },
-                        "method": "GET",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application\/json"
-                            },
-                            {
-                                "key": "Accept",
-                                "value": "application\/json"
-                            }
-                        ],
-                        "body": null,
                         "description": ""
                     },
                     "response": []
@@ -99,7 +69,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"external_id\":\"b\",\"title\":\"Honda Civic 2020\",\"description\":\"Carro seminovo, \u00fanico dono\",\"price\":5000000,\"currency\":\"ngz\",\"type\":\"u\",\"zipcode\":\"01201000\",\"phone\":\"1199999999\",\"phone_hidden\":true,\"images\":[\"http:\\\/\\\/rempel.com\\\/sunt-nihil-accusantium-harum-mollitia\"],\"video_url\":\"https:\\\/\\\/youtube.com\\\/watch?v=abc\",\"attributes\":[{\"key\":\"BRAND\",\"value\":\"Honda\"},{\"key\":\"MODEL\",\"value\":\"Civic\"}],\"brand\":\"Honda\",\"model\":\"Civic\",\"year\":2020,\"color\":\"Preto\",\"fuel_type\":\"Gasolina\",\"transmission\":\"automatic\",\"mileage\":50000,\"doors\":4}"
+                            "raw": "{\"external_id\":\"b\",\"title\":\"Honda Civic 2020\",\"description\":\"Carro seminovo, \u00fanico dono\",\"price\":5000000,\"currency\":\"ngz\",\"type\":\"u\",\"zipcode\":\"01201000\",\"phone\":\"1199999999\",\"phone_hidden\":false,\"images\":[\"http:\\\/\\\/rempel.com\\\/sunt-nihil-accusantium-harum-mollitia\"],\"video_url\":\"https:\\\/\\\/youtube.com\\\/watch?v=abc\",\"attributes\":[{\"key\":\"BRAND\",\"value\":\"Honda\"},{\"key\":\"MODEL\",\"value\":\"Civic\"}],\"brand\":\"Honda\",\"model\":\"Civic\",\"year\":2020,\"color\":\"Preto\",\"fuel_type\":\"Gasolina\",\"transmission\":\"automatic\",\"mileage\":50000,\"doors\":4}"
                         },
                         "description": ""
                     },
@@ -135,7 +105,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"external_id\":\"b\",\"title\":\"Honda Civic 2020\",\"description\":\"Et animi quos velit et fugiat.\",\"price\":5000000,\"currency\":\"dlj\",\"type\":\"s\",\"zipcode\":\"nikhwayk\",\"phone\":\"8225697751\",\"phone_hidden\":false,\"images\":[\"http:\\\/\\\/crooks.biz\\\/et-fugiat-sunt-nihil-accusantium\"],\"video_url\":\"http:\\\/\\\/tillman.com\\\/\",\"brand\":\"h\",\"model\":\"w\",\"year\":22,\"color\":\"y\",\"fuel_type\":\"k\",\"transmission\":\"automatic\",\"mileage\":54,\"doors\":2,\"attributes\":[{\"key\":\"architecto\",\"value\":\"architecto\"}]}"
+                            "raw": "{\"external_id\":\"b\",\"title\":\"Honda Civic 2020\",\"description\":\"Et animi quos velit et fugiat.\",\"price\":5000000,\"currency\":\"dlj\",\"type\":\"s\",\"zipcode\":\"nikhwayk\",\"phone\":\"8225697751\",\"phone_hidden\":true,\"images\":[\"http:\\\/\\\/crooks.biz\\\/et-fugiat-sunt-nihil-accusantium\"],\"video_url\":\"http:\\\/\\\/tillman.com\\\/\",\"brand\":\"h\",\"model\":\"w\",\"year\":22,\"color\":\"y\",\"fuel_type\":\"k\",\"transmission\":\"automatic\",\"mileage\":54,\"doors\":5,\"attributes\":[{\"key\":\"architecto\",\"value\":\"architecto\"}]}"
                         },
                         "description": ""
                     },
@@ -192,6 +162,64 @@
                             ]
                         },
                         "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET api\/vehicles",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/vehicles",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/vehicles"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET api\/vehicles\/{vehicle_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/vehicles\/:vehicle_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/vehicles\/:vehicle_id",
+                            "variable": [
+                                {
+                                    "id": "vehicle_id",
+                                    "key": "vehicle_id",
+                                    "value": "16",
+                                    "description": "The ID of the vehicle."
+                                }
+                            ]
+                        },
+                        "method": "GET",
                         "header": [
                             {
                                 "key": "Content-Type",
@@ -412,7 +440,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"is_active\":true}"
+                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"is_active\":false}"
                         },
                         "description": ""
                     },

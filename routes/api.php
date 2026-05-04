@@ -2,14 +2,22 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AdminOnly;
+use App\Http\Middleware\ThirdPartyToken;
+use App\Http\Middleware\AuthenticateSession;
+use App\Http\Controllers\AuthController;
 
-Route::middleware(\App\Http\Middleware\AuthenticateToken::class)->group(function () {
-    Route::get('/vehicles', [\App\Vehicle\Http\Controllers\VehicleController::class, 'index']);
-    Route::get('/vehicles/{vehicle}', [\App\Vehicle\Http\Controllers\VehicleController::class, 'show']);
+Route::post('/auth/token', [AuthController::class, 'login']);
+
+Route::middleware(ThirdPartyToken::class)->group(function () {
     Route::post('/vehicles', [\App\Vehicle\Http\Controllers\VehicleController::class, 'store']);
     Route::put('/vehicles/{vehicle}', [\App\Vehicle\Http\Controllers\VehicleController::class, 'update']);
     Route::delete('/vehicles/{vehicle}', [\App\Vehicle\Http\Controllers\VehicleController::class, 'destroy']);
     Route::post('/vehicles/{vehicle}/publish', [\App\Vehicle\Http\Controllers\VehicleController::class, 'publish']);
+});
+
+Route::middleware(AuthenticateSession::class)->group(function () {
+    Route::get('/vehicles', [\App\Vehicle\Http\Controllers\VehicleController::class, 'index']);
+    Route::get('/vehicles/{vehicle}', [\App\Vehicle\Http\Controllers\VehicleController::class, 'show']);
 
     Route::get('/integrations', [\App\Integration\Http\Controllers\IntegrationController::class, 'index']);
     Route::post('/integrations/auth-url', [\App\Integration\Http\Controllers\IntegrationController::class, 'authUrl']);

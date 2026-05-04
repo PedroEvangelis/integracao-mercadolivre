@@ -6,8 +6,8 @@ endpoints:
   -
     custom: []
     httpMethods:
-      - GET
-    uri: api/vehicles
+      - POST
+    uri: api/auth/token
     metadata:
       custom: []
       groupName: Endpoints
@@ -26,55 +26,32 @@ endpoints:
     cleanUrlParameters: []
     queryParameters: []
     cleanQueryParameters: []
-    bodyParameters: []
-    cleanBodyParameters: []
-    fileParameters: []
-    responses: []
-    responseFields: []
-    auth:
-      - headers
-      - Authorization
-      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
-    controller: null
-    method: null
-    route: null
-  -
-    custom: []
-    httpMethods:
-      - GET
-    uri: 'api/vehicles/{vehicle_id}'
-    metadata:
-      custom: []
-      groupName: Endpoints
-      groupDescription: ''
-      subgroup: ''
-      subgroupDescription: ''
-      title: ''
-      description: ''
-      authenticated: true
-      deprecated: false
-    headers:
-      Authorization: 'Bearer {YOUR_AUTH_KEY}'
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters:
-      vehicle_id:
+    bodyParameters:
+      email:
         custom: []
-        name: vehicle_id
-        description: 'The ID of the vehicle.'
+        name: email
+        description: 'Must be a valid email address.'
         required: true
-        example: 16
-        type: integer
+        example: gbailey@example.net
+        type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-    cleanUrlParameters:
-      vehicle_id: 16
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters: []
-    cleanBodyParameters: []
+      password:
+        custom: []
+        name: password
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: gbailey@example.net
+      password: architecto
     fileParameters: []
     responses: []
     responseFields: []
@@ -215,7 +192,7 @@ endpoints:
         name: phone_hidden
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -386,7 +363,7 @@ endpoints:
       type: u
       zipcode: '01201000'
       phone: '1199999999'
-      phone_hidden: true
+      phone_hidden: false
       images:
         - 'http://rempel.com/sunt-nihil-accusantium-harum-mollitia'
       video_url: 'https://youtube.com/watch?v=abc'
@@ -546,7 +523,7 @@ endpoints:
         name: phone_hidden
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -670,7 +647,7 @@ endpoints:
         name: doors
         description: ''
         required: false
-        example: 2
+        example: 5
         type: integer
         enumValues:
           - 2
@@ -711,7 +688,7 @@ endpoints:
       type: s
       zipcode: nikhwayk
       phone: '8225697751'
-      phone_hidden: false
+      phone_hidden: true
       images:
         - 'http://crooks.biz/et-fugiat-sunt-nihil-accusantium'
       video_url: 'http://tillman.com/'
@@ -722,7 +699,7 @@ endpoints:
       fuel_type: k
       transmission: automatic
       mileage: 54
-      doors: 2
+      doors: 5
       attributes:
         -
           key: architecto
@@ -789,6 +766,88 @@ endpoints:
     httpMethods:
       - POST
     uri: 'api/vehicles/{vehicle_id}/publish'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      vehicle_id:
+        custom: []
+        name: vehicle_id
+        description: 'The ID of the vehicle.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      vehicle_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/vehicles
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/vehicles/{vehicle_id}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -1168,7 +1227,7 @@ endpoints:
         name: is_active
         description: 'Enable/disable company.'
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -1177,7 +1236,7 @@ endpoints:
     cleanBodyParameters:
       name: b
       email: zbailey@example.net
-      is_active: true
+      is_active: false
     fileParameters: []
     responses: []
     responseFields: []
